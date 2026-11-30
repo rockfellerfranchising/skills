@@ -14,6 +14,7 @@ O objetivo é que uma tarefa recorrente — revisar acesso, integrar um forneced
 | `rockfeller-project-bootstrap` | Criação de LP, dashboard, API, serviço ou monólito novo | Projeto iniciado pela CLI oficial `rock new` |
 | `rockfeller-api-design` | Criação ou alteração de contratos HTTP | API REST versionada, paginada, autorizada e compatível |
 | `rockfeller-telemetry` | Serviços NestJS que precisam de logs, request ID, traces, métricas, erros ou contexto de job | Integração padronizada com `@rockdev/telemetry` |
+| `rockfeller-spaces-to-r2` | Projetos que ainda usam DigitalOcean Spaces (`SPACES_*`, `digitaloceanspaces.com`) | Código e envs trocados para R2, URLs salvas reescritas com dry-run e URL pública validada |
 
 Cada skill contém um `SKILL.md` curto e referências carregadas apenas quando necessárias. Não duplique as referências em outro lugar: elas são a fonte de verdade operacional da skill.
 
@@ -39,7 +40,7 @@ rockfeller-<nome-da-skill>/
   scripts/              # automações determinísticas, quando aplicável
 ```
 
-Atualmente, somente a revisão de segurança possui script: `scan-tenant-queries.ts`. Ele aponta hipóteses de consulta, cache ou job sem escopo; o resultado exige revisão humana e não confirma vulnerabilidades por si só.
+A revisão de segurança possui `scan-tenant-queries.ts`, que aponta hipóteses de consulta, cache ou job sem escopo; o resultado exige revisão humana e não confirma vulnerabilidades por si só. A migração para R2 possui `scan-spaces-usage.ts` (inventário de uso do Spaces, sem imprimir valores de `.env`) e `check-r2-public-url.ts` (checagem da URL pública de um objeto).
 
 ## Como usar as skills
 
