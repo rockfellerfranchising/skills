@@ -4,6 +4,10 @@ Repositório central de skills internas para agentes de código que trabalham no
 
 O objetivo é que uma tarefa recorrente — revisar acesso, integrar um fornecedor, medir uma feature ou iniciar um produto — comece com o mesmo contexto, os mesmos critérios de qualidade e uma saída verificável.
 
+<p align="center">
+	<img src=".github/assets/banner.png" alt="Rockfeller Skills: todo agente, o jeito Rock." width="100%" />
+</p>
+
 ## O que existe aqui
 
 | Skill                                | Quando usar                                                                                  | Resultado principal                                                                       |
