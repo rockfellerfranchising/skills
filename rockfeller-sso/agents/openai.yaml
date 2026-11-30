@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Rockfeller SSO'
+  short_description: 'Integre um projeto novo à Conta Rockfeller com franchising/sso, cookies e webhooks.'
+  default_prompt: 'Integre este projeto com o SSO da Rockfeller.'
