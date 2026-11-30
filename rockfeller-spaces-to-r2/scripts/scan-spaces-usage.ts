@@ -11,26 +11,79 @@ if (!root) {
 }
 
 const skipDirs = new Set([
-	'node_modules', '.git', 'dist', 'build', '.next', '.turbo', 'coverage', 'out', '.vercel', '.output', '.code-review-graph',
+	'node_modules',
+	'.git',
+	'dist',
+	'build',
+	'.next',
+	'.turbo',
+	'coverage',
+	'out',
+	'.vercel',
+	'.output',
+	'.code-review-graph',
 ]);
 const extensions = new Set([
-	'.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs', '.json', '.md', '.mdx', '.yml', '.yaml', '.toml',
-	'.hbs', '.html', '.ejs', '.sql', '.prisma', '.py', '.sh',
+	'.ts',
+	'.tsx',
+	'.js',
+	'.jsx',
+	'.mjs',
+	'.cjs',
+	'.json',
+	'.md',
+	'.mdx',
+	'.yml',
+	'.yaml',
+	'.toml',
+	'.hbs',
+	'.html',
+	'.ejs',
+	'.sql',
+	'.prisma',
+	'.py',
+	'.sh',
 ]);
-const skipFiles = new Set(['package-lock.json', 'pnpm-lock.yaml', 'yarn.lock', 'bun.lock']);
+const skipFiles = new Set([
+	'package-lock.json',
+	'pnpm-lock.yaml',
+	'yarn.lock',
+	'bun.lock',
+]);
 
 type Pattern = { label: string; test: RegExp };
 const patterns: Pattern[] = [
 	{ label: 'domínio Spaces', test: /digitaloceanspaces\.com/i },
-	{ label: 'env Spaces', test: /\b(?:DO_SPACES_\w+|SPACES_\w+|DO_ACCESS_KEY_ID|DO_SECRET_ACCESS_KEY|DO_REGION)\b/ },
+	{
+		label: 'env Spaces',
+		test: /\b(?:DO_SPACES_\w+|SPACES_\w+|DO_ACCESS_KEY_ID|DO_SECRET_ACCESS_KEY|DO_REGION)\b/,
+	},
 	{ label: 'cliente S3', test: /new S3Client\s*\(|new (?:AWS\.)?S3\s*\(/ },
-	{ label: 'região DO fixa', test: /['"`](?:nyc3|sfo2|sfo3|ams3|sgp1|fra1|blr1|syd1|lon1|tor1|atl1)['"`]/ },
-	{ label: 'ACL', test: /\bACL\s*:|x-amz-acl|Put(?:Object|Bucket)AclCommand/ },
-	{ label: 'presigned POST (não existe no R2)', test: /createPresignedPost|s3-presigned-post/ },
+	{
+		label: 'região DO fixa',
+		test: /['"`](?:nyc3|sfo2|sfo3|ams3|sgp1|fra1|blr1|syd1|lon1|tor1|atl1)['"`]/,
+	},
+	{
+		label: 'ACL',
+		test: /\bACL\s*:|x-amz-acl|Put(?:Object|Bucket)AclCommand/,
+	},
+	{
+		label: 'presigned POST (não existe no R2)',
+		test: /createPresignedPost|s3-presigned-post/,
+	},
 	{ label: 'presigned URL', test: /getSignedUrl\s*\(/ },
-	{ label: 'multipart', test: /new Upload\s*\(|CreateMultipartUploadCommand/ },
-	{ label: 'opção do cliente', test: /forcePathStyle|requestChecksumCalculation|flexibleChecksumsMiddleware/ },
-	{ label: 'host de imagem/CSP', test: /remotePatterns|img-src|connect-src|media-src/ },
+	{
+		label: 'multipart',
+		test: /new Upload\s*\(|CreateMultipartUploadCommand/,
+	},
+	{
+		label: 'opção do cliente',
+		test: /forcePathStyle|requestChecksumCalculation|flexibleChecksumsMiddleware/,
+	},
+	{
+		label: 'host de imagem/CSP',
+		test: /remotePatterns|img-src|connect-src|media-src/,
+	},
 ];
 const storageHint = /spaces|s3|storage|bucket|r2|digitalocean/i;
 
@@ -40,7 +93,10 @@ function isEnvFile(name: string): boolean {
 
 function redact(line: string): string {
 	return line
-		.replace(/((?:KEY|SECRET|TOKEN|PASSWORD)\w*\s*[=:]\s*)(['"]?)[^'"\s,]+\2/gi, '$1<redacted>')
+		.replace(
+			/((?:KEY|SECRET|TOKEN|PASSWORD)\w*\s*[=:]\s*)(['"]?)[^'"\s,]+\2/gi,
+			'$1<redacted>',
+		)
 		.trim()
 		.slice(0, 180);
 }
@@ -56,7 +112,9 @@ async function walk(directory: string): Promise<string[]> {
 		else if (
 			!skipFiles.has(entry) &&
 			info.size < 2_000_000 &&
-			(isEnvFile(entry) || extensions.has(extname(entry)) || entry === 'Dockerfile')
+			(isEnvFile(entry) ||
+				extensions.has(extname(entry)) ||
+				entry === 'Dockerfile')
 		) {
 			result.push(path);
 		}
@@ -74,13 +132,25 @@ for (const file of files) {
 	for (const [index, line] of lines.entries()) {
 		for (const pattern of patterns) {
 			if (!pattern.test.test(line)) continue;
-			if (pattern.label === 'host de imagem/CSP' && !/digitalocean|r2|cdn/i.test(line)) continue;
-			if (pattern.label === 'presigned URL' || pattern.label === 'multipart') {
-				if (!storageHint.test(file) && !storageHint.test(line)) continue;
+			if (
+				pattern.label === 'host de imagem/CSP' &&
+				!/digitalocean|r2|cdn/i.test(line)
+			)
+				continue;
+			if (
+				pattern.label === 'presigned URL' ||
+				pattern.label === 'multipart'
+			) {
+				if (!storageHint.test(file) && !storageHint.test(line))
+					continue;
 			}
 			counts.set(pattern.label, (counts.get(pattern.label) ?? 0) + 1);
-			const shown = env ? `${line.split('=')[0]?.trim() ?? ''}=<valor omitido>` : redact(line);
-			console.log(`${relative(root, file)}:${index + 1}: [${pattern.label}] ${shown}`);
+			const shown = env
+				? `${line.split('=')[0]?.trim() ?? ''}=<valor omitido>`
+				: redact(line);
+			console.log(
+				`${relative(root, file)}:${index + 1}: [${pattern.label}] ${shown}`,
+			);
 		}
 	}
 }

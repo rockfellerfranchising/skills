@@ -6,12 +6,12 @@ Este passo só vale quando o banco guarda URLs absolutas do Spaces. Projetos que
 
 As keys foram preservadas, então só a base da URL muda. Troque cada base antiga pela nova:
 
-| URL antiga | Base antiga |
-| --- | --- |
-| `https://<bucket>.<região>.digitaloceanspaces.com/<key>` | `https://<bucket>.<região>.digitaloceanspaces.com` |
+| URL antiga                                                   | Base antiga                                            |
+| ------------------------------------------------------------ | ------------------------------------------------------ |
+| `https://<bucket>.<região>.digitaloceanspaces.com/<key>`     | `https://<bucket>.<região>.digitaloceanspaces.com`     |
 | `https://<bucket>.<região>.cdn.digitaloceanspaces.com/<key>` | `https://<bucket>.<região>.cdn.digitaloceanspaces.com` |
-| `https://<região>.digitaloceanspaces.com/<bucket>/<key>` | `https://<região>.digitaloceanspaces.com/<bucket>` |
-| Domínio custom do CDN do Spaces | Pergunte ao usuário |
+| `https://<região>.digitaloceanspaces.com/<bucket>/<key>`     | `https://<região>.digitaloceanspaces.com/<bucket>`     |
+| Domínio custom do CDN do Spaces                              | Pergunte ao usuário                                    |
 
 A base nova é sempre `R2_PUBLIC_BASE_URL`. Se o bucket antigo era compartilhado (por exemplo `rockspaces`), reescreva só as URLs cujas keys pertencem a este projeto.
 
@@ -21,8 +21,8 @@ Use leitura apenas.
 
 1. No Postgres, encontre as colunas `text`/`varchar`/`json`/`jsonb` com algum valor que contém `digitaloceanspaces.com`. Faça isso por tabela, com `LIMIT 1`, para não varrer tudo de uma vez.
 2. Separe dois casos:
-   - **valor inteiro:** o campo começa com a base antiga, como `avatar_url` ou `file_url`;
-   - **embutido:** a URL aparece dentro de HTML, Markdown ou JSON, como corpo de e-mail ou conteúdo de página.
+    - **valor inteiro:** o campo começa com a base antiga, como `avatar_url` ou `file_url`;
+    - **embutido:** a URL aparece dentro de HTML, Markdown ou JSON, como corpo de e-mail ou conteúdo de página.
 3. Informe as contagens por coluna e por variante. Não mostre os valores, que podem conter PII nas keys.
 
 ## Script

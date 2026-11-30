@@ -62,13 +62,13 @@ Para providers, jobs e erros, injete `Telemetry` e use as operações correspond
 
 ```ts
 const result = await this.telemetry.trackDependency(
-  { name: 'crm', operation: 'lead.upsert' },
-  () => this.crm.upsert(lead),
+	{ name: 'crm', operation: 'lead.upsert' },
+	() => this.crm.upsert(lead),
 );
 
 await this.telemetry.runJob(
-  { queue: 'integrations', job: 'deliver-lead', jobId },
-  () => this.deliver(eventId),
+	{ queue: 'integrations', job: 'deliver-lead', jobId },
+	() => this.deliver(eventId),
 );
 ```
 

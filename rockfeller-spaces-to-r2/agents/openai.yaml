@@ -1,4 +1,4 @@
 interface:
-  display_name: "Rockfeller Spaces → R2"
-  short_description: "Troque código e credenciais do DigitalOcean Spaces para o Cloudflare R2."
-  default_prompt: "Migre o storage deste projeto do DigitalOcean Spaces para o R2."
+  display_name: 'Rockfeller Spaces → R2'
+  short_description: 'Troque código e credenciais do DigitalOcean Spaces para o Cloudflare R2.'
+  default_prompt: 'Migre o storage deste projeto do DigitalOcean Spaces para o R2.'

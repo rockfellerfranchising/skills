@@ -19,31 +19,33 @@ Se alguma premissa não valer, pare e informe o usuário.
 
 1. **Inventário.** Rode `bun <skill>/scripts/scan-spaces-usage.ts <raiz-do-projeto>`. Leia todos os pontos encontrados e classifique o projeto pelos padrões de exposição descritos em [código e SDK](references/codigo-sdk.md#padrões-de-exposição): rota da app, presigned ou URL pública salva. Registre também stack, local de deploy, schema de validação de env e testes ou mocks de storage. O scanner só gera hipóteses; confirme cada achado no fluxo real.
 2. **Coleta de dados.** Pergunte com AskUserQuestion (ou a ferramenta de pergunta do harness):
-   - nome do bucket R2;
-   - `R2_ACCOUNT_ID`;
-   - URL pública (sugira `https://cdn.<projeto>.rockfeller.com.br`);
-   - se o agente pode atualizar os ambientes de deploy.
+    - nome do bucket R2;
+    - `R2_ACCOUNT_ID`;
+    - URL pública (sugira `https://cdn.<projeto>.rockfeller.com.br`);
+    - se o agente pode atualizar os ambientes de deploy.
 
-   Peça `R2_ACCESS_KEY_ID` e `R2_SECRET_ACCESS_KEY` como texto livre ou para o usuário colar direto no `.env`. Nunca repita o valor desses segredos em respostas, logs, commits ou comandos visíveis.
+    Peça `R2_ACCESS_KEY_ID` e `R2_SECRET_ACCESS_KEY` como texto livre ou para o usuário colar direto no `.env`. Nunca repita o valor desses segredos em respostas, logs, commits ou comandos visíveis.
+
 3. **Plano.** Mostre arquivo por arquivo o que vai mudar e espere o "ok" antes de editar. Destaque quebras de contrato: nome de env lido por outro serviço, payload com URL absoluta e upload direto do browser.
 4. **Código.** Aplique [código e SDK](references/codigo-sdk.md):
-   - cliente S3 do R2 com `region: 'auto'` e checksums `WHEN_REQUIRED`;
-   - remova ACL;
-   - troque presigned POST por presigned PUT;
-   - monte URLs públicas com `R2_PUBLIC_BASE_URL`;
-   - atualize hosts em `next.config`, CSP e templates.
+    - cliente S3 do R2 com `region: 'auto'` e checksums `WHEN_REQUIRED`;
+    - remova ACL;
+    - troque presigned POST por presigned PUT;
+    - monte URLs públicas com `R2_PUBLIC_BASE_URL`;
+    - atualize hosts em `next.config`, CSP e templates.
 
-   **Mantenha as rotas autenticadas e presigned que já existem.** Não troque uma rota protegida por URL pública direta.
+    **Mantenha as rotas autenticadas e presigned que já existem.** Não troque uma rota protegida por URL pública direta.
+
 5. **URLs no banco.** Se o projeto salva URLs absolutas do Spaces, gere o script de reescrita conforme [reescrita de URLs](references/reescrita-urls.md). Rode só o dry-run e deixe `--apply` para o usuário executar.
 6. **Envs.** Siga [envs e deploy](references/envs-deploy.md):
-   - renomeie para o padrão `R2_*` no código, nos schemas, no `.env.example` e no `.env` local;
-   - nos ambientes remotos, mostre o plano **só com os nomes** das variáveis, peça confirmação e aplique se tiver acesso (Vercel, Railway). Sem acesso, entregue um checklist;
-   - mantenha as `SPACES_*` até o fim da janela de rollback.
+    - renomeie para o padrão `R2_*` no código, nos schemas, no `.env.example` e no `.env` local;
+    - nos ambientes remotos, mostre o plano **só com os nomes** das variáveis, peça confirmação e aplique se tiver acesso (Vercel, Railway). Sem acesso, entregue um checklist;
+    - mantenha as `SPACES_*` até o fim da janela de rollback.
 7. **Lembrete da cópia.** Antes de qualquer deploy em produção, lembre o usuário de que a cópia dos objetos precisa estar concluída. A skill não verifica isso.
 8. **Validação.**
-   - Rode o typecheck, o lint e os testes do projeto e atualize os mocks de storage.
-   - Rode `bun <skill>/scripts/check-r2-public-url.ts <R2_PUBLIC_BASE_URL> <key-existente>` com uma key real, lida do banco ou informada pelo usuário.
-   - Rode o scanner de novo: só devem restar fallbacks e documentação legados que tenham justificativa.
+    - Rode o typecheck, o lint e os testes do projeto e atualize os mocks de storage.
+    - Rode `bun <skill>/scripts/check-r2-public-url.ts <R2_PUBLIC_BASE_URL> <key-existente>` com uma key real, lida do banco ou informada pelo usuário.
+    - Rode o scanner de novo: só devem restar fallbacks e documentação legados que tenham justificativa.
 
 ## Regras
 

@@ -1,15 +1,25 @@
 {
-  "name": "skills",
-  "module": "index.ts",
-  "type": "module",
-  "private": true,
-  "scripts": {
-    "typecheck": "tsc --noEmit",
-    "validate:skills": "bun scripts/validate-skills.ts",
-    "check": "bun run typecheck && bun run validate:skills"
-  },
-  "devDependencies": {
-    "@types/bun": "1.3.14",
-    "typescript": "5.9.3"
-  }
+	"name": "skills",
+	"private": true,
+	"type": "module",
+	"module": "index.ts",
+	"scripts": {
+		"typecheck": "tsc --noEmit",
+		"validate:skills": "bun scripts/validate-skills.ts",
+		"lint": "ultracite check",
+		"lint:fix": "ultracite fix",
+		"format": "ultracite fix",
+		"check": "ultracite check && bun run typecheck && bun run validate:skills",
+		"prepare": "if [ -z \"$CI\" ] && [ -d .git ]; then lefthook install; fi"
+	},
+	"devDependencies": {
+		"@commitlint/cli": "^20.5.3",
+		"@commitlint/config-conventional": "^20.0.0",
+		"@types/bun": "1.3.14",
+		"lefthook": "^1.13.6",
+		"oxfmt": "^0.70.0",
+		"oxlint": "^1.88.0",
+		"typescript": "5.9.3",
+		"ultracite": "^7.12.4"
+	}
 }

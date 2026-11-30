@@ -17,7 +17,10 @@ Sucesso JSON:
 Erro JSON:
 
 ```json
-{ "ok": false, "error": { "code": "INVALID_PAYLOAD", "message": "...", "details": [] } }
+{
+	"ok": false,
+	"error": { "code": "INVALID_PAYLOAD", "message": "...", "details": [] }
+}
 ```
 
 Use códigos upper snake case estáveis: `INVALID_PAYLOAD`, `UNAUTHORIZED`, `RESOURCE_NOT_FOUND`, `IDEMPOTENCY_CONFLICT`, `PROVIDER_UNAVAILABLE`. Não exponha detalhes do provider ou segredos.
@@ -27,7 +30,11 @@ Use códigos upper snake case estáveis: `INVALID_PAYLOAD`, `UNAUTHORIZED`, `RES
 Para coleção mutável/não limitada, ordene de modo estável e use cursor:
 
 ```json
-{ "ok": true, "data": [], "pagination": { "limit": 50, "nextCursor": "opaque", "hasMore": true } }
+{
+	"ok": true,
+	"data": [],
+	"pagination": { "limit": 50, "nextCursor": "opaque", "hasMore": true }
+}
 ```
 
 Aceite `limit` e `cursor`; cursor codifica a borda de ordenação e filtros permanecem iguais. Omita paginação apenas em coleção limitada. Offset/page é exceção explícita de relatório que exige acesso aleatório.

@@ -3,7 +3,11 @@ import { join } from 'node:path';
 
 const root = process.cwd();
 const skillPrefix = 'rockfeller-';
-const requiredAgentFields = ['display_name', 'short_description', 'default_prompt'];
+const requiredAgentFields = [
+	'display_name',
+	'short_description',
+	'default_prompt',
+];
 const errors: string[] = [];
 
 function report(path: string, message: string): void {
@@ -34,7 +38,8 @@ async function validateSkill(skill: string): Promise<void> {
 	}
 
 	try {
-		if (!(await isDirectory(referencesPath))) report(referencesPath, 'diretório obrigatório ausente');
+		if (!(await isDirectory(referencesPath)))
+			report(referencesPath, 'diretório obrigatório ausente');
 	} catch {
 		report(referencesPath, 'diretório obrigatório ausente');
 	}
@@ -50,19 +55,30 @@ async function validateSkill(skill: string): Promise<void> {
 	if (!header) {
 		report(skillFile, 'frontmatter YAML ausente ou inválido');
 	} else {
-		const fields = [...header.matchAll(/^([A-Za-z_][A-Za-z0-9_-]*):/gm)].map((match) => match[1]);
-		if (fields.length !== 2 || !fields.includes('name') || !fields.includes('description')) {
-			report(skillFile, 'frontmatter deve conter somente name e description');
+		const fields = [
+			...header.matchAll(/^([A-Za-z_][A-Za-z0-9_-]*):/gm),
+		].map((match) => match[1]);
+		if (
+			fields.length !== 2 ||
+			!fields.includes('name') ||
+			!fields.includes('description')
+		) {
+			report(
+				skillFile,
+				'frontmatter deve conter somente name e description',
+			);
 		}
 		const name = header.match(/^name:\s*(.+)$/m)?.[1]?.trim();
 		if (name !== skill) report(skillFile, `name deve ser ${skill}`);
-		if (!header.match(/^description:\s*\S/m)) report(skillFile, 'description não pode estar vazia');
+		if (!header.match(/^description:\s*\S/m))
+			report(skillFile, 'description não pode estar vazia');
 	}
 
 	try {
 		const agent = await readFile(agentFile, 'utf8');
 		for (const field of requiredAgentFields) {
-			if (!new RegExp(`^\\s+${field}:\\s*\\S`, 'm').test(agent)) report(agentFile, `${field} é obrigatório`);
+			if (!new RegExp(`^\\s+${field}:\\s*\\S`, 'm').test(agent))
+				report(agentFile, `${field} é obrigatório`);
 		}
 	} catch {
 		// A ausência do arquivo já foi registrada acima.
@@ -70,7 +86,9 @@ async function validateSkill(skill: string): Promise<void> {
 }
 
 const entries = await readdir(root);
-const skills = entries.filter((entry) => entry.startsWith(skillPrefix) && !entry.includes('.'));
+const skills = entries.filter(
+	(entry) => entry.startsWith(skillPrefix) && !entry.includes('.'),
+);
 
 if (skills.length === 0) report(root, 'nenhuma skill rockfeller-* encontrada');
 await Promise.all(skills.map(validateSkill));

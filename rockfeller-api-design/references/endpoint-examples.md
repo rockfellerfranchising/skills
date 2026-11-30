@@ -7,7 +7,15 @@ GET /v1/admin/courses?limit=50&cursor=<opaque>&status=published
 ```
 
 ```json
-{ "ok": true, "data": [{ "id": "uuid-v7", "title": "..." }], "pagination": { "limit": 50, "nextCursor": "opaque-or-null", "hasMore": true } }
+{
+	"ok": true,
+	"data": [{ "id": "uuid-v7", "title": "..." }],
+	"pagination": {
+		"limit": 50,
+		"nextCursor": "opaque-or-null",
+		"hasMore": true
+	}
+}
 ```
 
 Ordene, por exemplo, `(created_at DESC, id DESC)`. Cursor representa borda; filtros permanecem iguais. Rejeite limit inválido e não exponha cursor decodificável sensível.
@@ -28,7 +36,14 @@ Validar DTO → autorizar → persistir intenção/hash da chave → executar/en
 ## Erro e mudança incompatível
 
 ```json
-{ "ok": false, "error": { "code": "INVALID_PAYLOAD", "message": "Dados inválidos.", "details": [{ "field": "email", "code": "INVALID_EMAIL" }] } }
+{
+	"ok": false,
+	"error": {
+		"code": "INVALID_PAYLOAD",
+		"message": "Dados inválidos.",
+		"details": [{ "field": "email", "code": "INVALID_EMAIL" }]
+	}
+}
 ```
 
 `X-Request-Id` é sempre header. Nunca exponha stack, SQL, provider payload, token ou regra interna. Não transforme `GET /v1/admin/leads` de `{ leads }` em novo envelope: mantenha, adicione campo seguro ou publique `/v2` com OpenAPI/client/migração.

@@ -2,14 +2,14 @@
 
 ## Padrão de nomes
 
-| Env R2 | Valor | Substitui |
-| --- | --- | --- |
-| `R2_ACCOUNT_ID` | Account ID da Cloudflare | `*_ENDPOINT`, `*_REGION` |
-| `R2_ACCESS_KEY_ID` | Access key do token R2 | `SPACES_KEY`, `DO_SPACES_KEY`, `DO_ACCESS_KEY_ID`, `*_ACCESS_KEY` |
-| `R2_SECRET_ACCESS_KEY` | Secret do token R2 | `SPACES_SECRET`, `DO_SPACES_SECRET`, `DO_SECRET_ACCESS_KEY`, `*_SECRET_KEY` |
-| `R2_BUCKET` | Bucket dedicado do projeto | `SPACES_BUCKET`, `DO_SPACES_BUCKET`, `DO_SPACES_BUCKET_NAME`, `*_BUCKET` |
-| `R2_PUBLIC_BASE_URL` | `https://cdn.<projeto>.rockfeller.com.br`, sem barra no final | URL/CDN do Spaces fixa no código ou na env |
-| `R2_KEY_PREFIX` | **O mesmo valor** do prefixo antigo | `SPACES_ROOT_FOLDER`, `SPACES_PREFIX`, `*_STORAGE_PREFIX` |
+| Env R2                 | Valor                                                         | Substitui                                                                   |
+| ---------------------- | ------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `R2_ACCOUNT_ID`        | Account ID da Cloudflare                                      | `*_ENDPOINT`, `*_REGION`                                                    |
+| `R2_ACCESS_KEY_ID`     | Access key do token R2                                        | `SPACES_KEY`, `DO_SPACES_KEY`, `DO_ACCESS_KEY_ID`, `*_ACCESS_KEY`           |
+| `R2_SECRET_ACCESS_KEY` | Secret do token R2                                            | `SPACES_SECRET`, `DO_SPACES_SECRET`, `DO_SECRET_ACCESS_KEY`, `*_SECRET_KEY` |
+| `R2_BUCKET`            | Bucket dedicado do projeto                                    | `SPACES_BUCKET`, `DO_SPACES_BUCKET`, `DO_SPACES_BUCKET_NAME`, `*_BUCKET`    |
+| `R2_PUBLIC_BASE_URL`   | `https://cdn.<projeto>.rockfeller.com.br`, sem barra no final | URL/CDN do Spaces fixa no código ou na env                                  |
+| `R2_KEY_PREFIX`        | **O mesmo valor** do prefixo antigo                           | `SPACES_ROOT_FOLDER`, `SPACES_PREFIX`, `*_STORAGE_PREFIX`                   |
 
 - Use `R2_PUBLIC_BASE_URL` só quando o projeto montar uma URL pública.
 - Use `R2_KEY_PREFIX` só quando o projeto já tiver uma env de prefixo. Mudar o valor quebraria as keys copiadas.
@@ -36,11 +36,11 @@ Ambientes que hoje **não** têm `SPACES_*` de propósito (por exemplo preview e
 
 Monte o plano **só com nomes** (ambiente → variável → criar/manter/remover depois), mostre ao usuário e aplique somente depois da confirmação.
 
-| Plataforma | Como aplicar | Cuidados |
-| --- | --- | --- |
-| Vercel | MCP da Vercel (`create_project_env`/`edit_project_env`) ou `vercel env add NOME production --sensitive`, com o valor via stdin | O valor não pode aparecer no argumento do comando. Marque chaves e secret como sensitive e deixe `R2_BUCKET` legível (no `crm_wade`, um bucket sensitive já mascarou um valor errado). Faça redeploy só se o usuário mandar |
-| Railway | MCP da Railway (`list-variables`, `set-variables`) em cada serviço que lê storage (API e workers) | Mudar variável pode gerar deploy ou staged change. Avise antes e confira se há mudanças staged |
-| Dokploy, Docker ou CI (GitHub Actions secrets) | Checklist para o usuário | Liste os secrets do workflow (`deploy.yml`, `ci-cd.yml`) que precisam mudar |
-| Sem acesso | Checklist para o usuário | Liste plataforma, projeto, serviço, ambiente e variáveis |
+| Plataforma                                     | Como aplicar                                                                                                                   | Cuidados                                                                                                                                                                                                                    |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Vercel                                         | MCP da Vercel (`create_project_env`/`edit_project_env`) ou `vercel env add NOME production --sensitive`, com o valor via stdin | O valor não pode aparecer no argumento do comando. Marque chaves e secret como sensitive e deixe `R2_BUCKET` legível (no `crm_wade`, um bucket sensitive já mascarou um valor errado). Faça redeploy só se o usuário mandar |
+| Railway                                        | MCP da Railway (`list-variables`, `set-variables`) em cada serviço que lê storage (API e workers)                              | Mudar variável pode gerar deploy ou staged change. Avise antes e confira se há mudanças staged                                                                                                                              |
+| Dokploy, Docker ou CI (GitHub Actions secrets) | Checklist para o usuário                                                                                                       | Liste os secrets do workflow (`deploy.yml`, `ci-cd.yml`) que precisam mudar                                                                                                                                                 |
+| Sem acesso                                     | Checklist para o usuário                                                                                                       | Liste plataforma, projeto, serviço, ambiente e variáveis                                                                                                                                                                    |
 
 Depois de aplicar, confira de novo listando **só os nomes** das variáveis.

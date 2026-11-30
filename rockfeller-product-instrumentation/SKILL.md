@@ -19,13 +19,13 @@ Use PostHog to answer a product decision, not to create an inventory of clicks. 
 ## Required output
 
 ```yaml
-question: "..."
-decision_owner: "..."
+question: '...'
+decision_owner: '...'
 events: []
-identity: "..."
+identity: '...'
 groups: []
-funnel_or_dashboard: "..."
-feature_flag: "... | none"
+funnel_or_dashboard: '...'
+feature_flag: '... | none'
 pii_review: {}
 validation: []
 ```

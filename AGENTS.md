@@ -37,17 +37,17 @@ rockfeller-<nome>/
 2. Identifique o gatilho, entrada, fluxo, saída e os fatos internos que a skill precisa conhecer.
 3. Para uma skill nova, use o inicializador oficial; não monte arquivos de boilerplate manualmente:
 
-   ```bash
-   python3 /home/almeida/.codex/skills/.system/skill-creator/scripts/init_skill.py <nome> --path . --resources references
-   ```
+    ```bash
+    python3 /home/almeida/.codex/skills/.system/skill-creator/scripts/init_skill.py <nome> --path . --resources references
+    ```
 
 4. Use `scripts/` apenas para verificações repetíveis ou frágeis. Teste o script contra artefato real ou fixture representativa.
 5. Se alterar o nome ou a disponibilidade de uma skill, atualize `../cli/src/scaffold/recommended-skills.ts` e seus testes no mesmo ciclo.
 6. Valide todas as skills alteradas antes de encerrar:
 
-   ```bash
-   python3 /home/almeida/.codex/skills/.system/skill-creator/scripts/quick_validate.py <pasta-da-skill>
-   ```
+    ```bash
+    python3 /home/almeida/.codex/skills/.system/skill-creator/scripts/quick_validate.py <pasta-da-skill>
+    ```
 
 ## Padrões editoriais
 
