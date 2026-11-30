@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Rockfeller MCP'
+  short_description: 'Conecte e use o MCP unificado da Rockfeller: busca, chamadas, escritas e erros.'
+  default_prompt: 'Conecte o MCP da Rockfeller e me ajude a consultar os dados.'

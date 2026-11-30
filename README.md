@@ -10,13 +10,14 @@
 
 <h2 align="center">O que existe aqui</h2>
 
-| Skill                     | Quando usar                                                                                  | Resultado principal                                                                                       |
-| ------------------------- | -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `product-instrumentation` | Features, telas e fluxos que precisam ser medidos                                            | Plano PostHog com eventos, propriedades, funil, PII review e rollout                                      |
-| `api-design`              | Criação ou alteração de contratos HTTP                                                       | API REST versionada, paginada, autorizada e compatível                                                    |
-| `telemetry`               | Serviços NestJS que precisam de logs, request ID, traces, métricas, erros ou contexto de job | Integração padronizada com `@rockdev/telemetry`                                                           |
-| `spaces-to-r2`            | Projetos que ainda usam DigitalOcean Spaces (`SPACES_*`, `digitaloceanspaces.com`)           | Código e envs trocados para R2, URLs salvas reescritas com dry-run e URL pública validada                 |
-| `sso`                     | Projeto novo do `rock new` que precisa de login pela Conta Rockfeller                        | App no Accounts, Better Auth com `franchising/sso`, cookies por projeto, login direto e webhooks testados |
+| Skill                     | Quando usar                                                                                        | Resultado principal                                                                                                   |
+| ------------------------- | -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `product-instrumentation` | Features, telas e fluxos que precisam ser medidos                                                  | Plano PostHog com eventos, propriedades, funil, PII review e rollout                                                  |
+| `api-design`              | Criação ou alteração de contratos HTTP                                                             | API REST versionada, paginada, autorizada e compatível                                                                |
+| `telemetry`               | Serviços NestJS que precisam de logs, request ID, traces, métricas, erros ou contexto de job       | Integração padronizada com `@rockdev/telemetry`                                                                       |
+| `spaces-to-r2`            | Projetos que ainda usam DigitalOcean Spaces (`SPACES_*`, `digitaloceanspaces.com`)                 | Código e envs trocados para R2, URLs salvas reescritas com dry-run e URL pública validada                             |
+| `sso`                     | Projeto novo do `rock new` que precisa de login pela Conta Rockfeller                              | App no Accounts, Better Auth com `franchising/sso`, cookies por projeto, login direto e webhooks testados             |
+| `mcp`                     | Conectar e usar o MCP da Rockfeller (Growth, Flow, Backups, Accounts, Talk, Sprints, Wiki, Skills) | Conexão por agente, diagnóstico de login, busca e chamada sob demanda, escritas confirmadas e receitas entre serviços |
 
 <p align="center">Cada skill contém um <code>SKILL.md</code> curto e referências carregadas apenas quando necessárias. Não duplique as referências em outro lugar: elas são a fonte de verdade operacional da skill.</p>
 
